@@ -73,6 +73,15 @@
           </xs:documentation>
         </xs:annotation>
       </xs:attribute>
+      <xs:attribute name="priority" type="xs:int" default="10">
+        <!-- only for type="EPICS_PV" -->
+        <xs:annotation>
+          <xs:documentation>
+            Declares the dispatch priority within the server for an
+            EPICS Process Variable.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
       <xs:attribute name="param" type="xs:string" default="">
         <!-- only for type="FUNCTION" -->
         <xs:annotation>

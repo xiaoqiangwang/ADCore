@@ -33,9 +33,10 @@ static asynUser *pasynUserSelf = NULL;
   * \param[in] dbrType The EPICS DBR_XXX type to be used (DBR_STRING, DBR_DOUBLE, etc).
   *                    In addition to the normal DBR types a special type, DBR_NATIVE, may be used,
   *                    which means to use the native data type returned by Channel Access for this PV.
+  * \param[in] priority The priority level of the CA channel, 0 the lowest and 99 the highest.
   */
 PVAttribute::PVAttribute(const char *pName, const char *pDescription,
-                         const char *pSource, chtype dbrType)
+                         const char *pSource, chtype dbrType, int priority)
     : NDAttribute(pName, pDescription, NDAttrSourceEPICSPV, pSource, NDAttrUndefined, 0),
     dbrType(dbrType), callbackString(0), connectedOnce(false)
 {
@@ -63,7 +64,7 @@ PVAttribute::PVAttribute(const char *pName, const char *pDescription,
         return;
     }
     /* Set connection callback on this PV */
-    SEVCHK(ca_create_channel(pSource, connectCallbackC, this, 10 ,&this->chanId),
+    SEVCHK(ca_create_channel(pSource, connectCallbackC, this, priority, &this->chanId),
            "ca_create_channel");
 }
 

@@ -24,7 +24,7 @@
   */
 class ADCORE_API PVAttribute : public NDAttribute {
 public:
-    PVAttribute(const char *pName, const char *pDescription, const char *pSource, chtype dbrType);
+    PVAttribute(const char *pName, const char *pDescription, const char *pSource, chtype dbrType, int priority);
     PVAttribute(PVAttribute& attribute);
     ~PVAttribute();
     PVAttribute* copy(NDAttribute *pAttribute);

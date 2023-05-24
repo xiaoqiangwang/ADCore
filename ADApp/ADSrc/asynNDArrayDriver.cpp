@@ -19,6 +19,7 @@
 
 #include <libxml/parser.h>
 
+#include <epicsAlgorithm.h>
 #include <epicsString.h>
 #include <epicsThread.h>
 #include <macLib.h>
@@ -429,11 +430,16 @@ done_macros:
                    return asynError;
                 }
             }
+            // CA priority level
+            const char *pPriority = (const char *)xmlGetProp(Attr, (const xmlChar *)"priority");
+            int priority = 10;
+            if (pPriority) priority = epicsMin(99L, epicsMax(0L, strtol(pPriority, NULL, 0)));
+
             asynPrint(pasynUserSelf, ASYN_TRACEIO_DRIVER,
                 "%s:%s: Name=%s, PVName=%s, pDBRType=%s, dbrType=%d, pDescription=%s\n",
                 driverName, functionName, pName, pSource, pDBRType, dbrType, pDescription);
 #ifndef EPICS_LIBCOM_ONLY
-            PVAttribute *pPVAttribute = new PVAttribute(pName, pDescription, pSource, dbrType);
+            PVAttribute *pPVAttribute = new PVAttribute(pName, pDescription, pSource, dbrType, priority);
             this->pAttributeList->add(pPVAttribute);
 #endif
         } else if (strcmp(pAttrType, NDAttribute::attrSourceString(NDAttrSourceParam)) == 0) {
